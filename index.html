@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#163d37" />
+  <title>Packing Flow — Database IN / OUT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon">PF</div><div><strong>Packing Flow</strong><span>Database IN / OUT Packing</span></div></div>
+    <div class="top-actions"><span class="live-dot"><i></i> Tersimpan lokal</span></div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div><p class="eyebrow">CONTROL CENTER · PACKING</p><h1>Rapi mencatat,<br><em>mudah memantau.</em></h1><p class="hero-copy">Kelola pergerakan produk packing dalam satu ruang kerja yang ringan, terukur, dan nyaman digunakan.</p></div>
+      <div class="hero-art"><div class="art-ring"></div><div class="art-card"><span>FLOW STATUS</span><b id="heroCount">0</b><small>record aktif</small></div></div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card accent-in"><span class="stat-label">TOTAL IN</span><strong id="inKg">0 <small>kg</small></strong><span id="inMc" class="stat-foot">0 MC · masuk</span></article>
+      <article class="stat-card accent-out"><span class="stat-label">TOTAL OUT</span><strong id="outKg">0 <small>kg</small></strong><span id="outMc" class="stat-foot">0 MC · keluar</span></article>
+      <article class="stat-card accent-balance"><span class="stat-label">SALDO BERJALAN</span><strong id="balanceKg">0 <small>kg</small></strong><span id="balanceMc" class="stat-foot">0 MC · tersisa</span></article>
+      <article class="stat-card accent-record"><span class="stat-label">TOTAL RECORD</span><strong id="totalRecords">0</strong><span class="stat-foot">semua transaksi</span></article>
+    </section>
+
+    <section class="workspace-card">
+      <div class="workspace-head"><div><p class="eyebrow">TRANSACTION LEDGER</p><h2>Database Packing</h2></div><div class="head-actions"><button class="button secondary" id="exportBtn">↓ Export CSV</button><button class="button primary" id="addBtn">＋ Tambah data</button></div></div>
+      <div class="tabs-row"><div class="tabs" role="tablist"><button class="tab active" data-tab="IN">IN <b id="inCount">0</b></button><button class="tab" data-tab="OUT">OUT <b id="outCount">0</b></button></div><div class="filters"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari spesies, produk, size..." /></label><select id="dateFilter"><option value="">Semua tanggal</option></select></div></div>
+      <div class="table-wrap"><table><thead><tr><th>No</th><th>Tanggal Produksi</th><th>Spesies</th><th>Jenis Produk</th><th>Mutu Produk</th><th>Size</th><th>Quantity (MC)</th><th>Quantity (inner) MCO</th><th>QTY (kg)</th><th>Keterangan</th><th class="action-col">Aksi</th></tr></thead><tbody id="tableBody"></tbody></table><div id="emptyState" class="empty-state"><div class="empty-icon">◌</div><h3>Belum ada data <span id="emptyTab">IN</span></h3><p>Tambahkan transaksi pertama untuk mulai membangun database packing.</p><button class="button primary" id="emptyAddBtn">＋ Tambah data</button></div></div>
+      <div class="table-footer"><span id="resultInfo">Menampilkan 0 record</span><span class="storage-hint">Data tersimpan otomatis di browser ini</span></div>
+    </section>
+    <footer>PACKING FLOW <span>•</span> Sistem pencatatan lokal yang sederhana dan aman.</footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal"><div class="modal" role="dialog" aria-modal="true"><div class="modal-head"><div><p class="eyebrow">TRANSACTION FORM</p><h2 id="modalTitle">Tambah data IN</h2></div><button class="close-btn" id="closeModal">×</button></div><form id="recordForm"><input type="hidden" id="recordId" /><input type="hidden" id="recordType" /><div class="form-grid"><label>Kode QR / Barcode<div class="scan-field"><input id="code" placeholder="Scan atau ketik kode" /><button type="button" class="scan-button" id="scanBtn">▣ Scan</button></div></label><label>Tanggal Produksi<input id="date" type="date" required /></label><label>Spesies<input id="species" placeholder="Contoh: Tuna" required /></label><label>Jenis Produk<input id="product" placeholder="Contoh: Loin" required /></label><label>Mutu Produk<select id="quality" required><option value="">Pilih mutu</option><option>Premium</option><option>Grade A</option><option>Grade B</option><option>Standar</option></select></label><label>Size<input id="size" placeholder="Contoh: 2–4 kg" required /></label><label>Quantity (MC)<input id="mc" type="number" min="0" step="1" placeholder="0" required /></label><label>QTY (kg)<input id="kg" type="number" min="0" step="0.01" placeholder="0.00" required /></label></div><div class="form-actions"><button type="button" class="button secondary" id="cancelBtn">Batal</button><button type="submit" class="button primary">Simpan data</button></div></form></div></div>
+  <div class="modal-backdrop" id="scannerModal"><div class="modal scanner-modal"><div class="modal-head"><div><p class="eyebrow">CAMERA SCANNER</p><h2>Scan QR / Barcode</h2></div><button class="close-btn" id="closeScanner">×</button></div><div id="reader"></div><p class="scanner-note">Arahkan kamera ke QR atau barcode. Izinkan akses kamera jika diminta.</p></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
